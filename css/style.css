@@ -364,6 +364,10 @@ table.spec th { background: var(--green-soft); color: var(--ink); font-weight: 6
 .pcta-bottom { text-align: center; padding: 34px 0 10px; }
 .pcta-bottom p { font-size: 16px; margin-bottom: 16px; color: var(--text); }
 .pcta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.form-msg { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 14.5px; }
+.form-msg.ok { background: var(--green-soft); color: var(--ink); border-left: 3px solid var(--green); }
+.form-msg.err { background: #fdecea; color: #b3261e; border-left: 3px solid #b3261e; }
+.form-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
 .related { background: var(--bg); padding: 70px 0; }
 .related h2 { font-size: 28px; color: var(--blue); margin-bottom: 26px; }
