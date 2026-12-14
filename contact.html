@@ -68,23 +68,28 @@
       </div>
       <p style="margin-top:12px;font-size:13px"><a href="https://www.google.com/maps/@28.2072055,116.9903237,16.5z/data=!4m2!10m1!1e1?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" style="color:#28992f;font-weight:600">Open this location in Google Maps &rarr;</a></p>
     </div>
-    <form class="contact-form" action="mailto:nicole.wodf@gmail.com" method="post" enctype="text/plain">
+    <form class="contact-form" id="inquiryForm" action="https://api.web3forms.com/submit" method="POST">
       <h2>Send an inquiry</h2>
-      <div class="field"><label for="n">Name</label><input id="n" name="Name" required></div>
-      <div class="field"><label for="c">Company</label><input id="c" name="Company"></div>
-      <div class="field"><label for="e">Email</label><input id="e" type="email" name="Email" required></div>
-      <div class="field"><label for="w">WhatsApp</label><input id="w" name="WhatsApp"></div>
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      <input type="hidden" name="subject" value="New Inquiry from Chenshuo IGU Consumables Website">
+      <input type="hidden" name="from_name" value="Chenshuo Website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="field"><label for="n">Name</label><input id="n" name="name" required></div>
+      <div class="field"><label for="c">Company</label><input id="c" name="company"></div>
+      <div class="field"><label for="e">Email</label><input id="e" type="email" name="email" required></div>
+      <div class="field"><label for="w">WhatsApp</label><input id="w" name="whatsapp"></div>
       <div class="field"><label for="p">Product</label>
-        <select id="p" name="Product">
+        <select id="p" name="product">
           <option>Insulating Glass Spacer</option>
           <option>Insulating Glass Sealants</option>
           <option>Insulating Glass Auxiliary Material</option>
           <option>Indoor and Outdoor Sealant</option>
         </select>
       </div>
-      <div class="field"><label for="m">Message</label><textarea id="m" name="Message" rows="5" placeholder="Specification, quantity, destination port"></textarea></div>
-      <button class="btn btn-green" type="submit">Send inquiry</button>
-      <p style="margin-top:12px;font-size:12.5px;color:#727171">This form opens your mail client and sends to nicole.wodf@gmail.com.</p>
+      <div class="field"><label for="m">Message</label><textarea id="m" name="message" rows="5" placeholder="Specification, quantity, destination port"></textarea></div>
+      <button class="btn btn-green" type="submit" id="submitBtn">Send inquiry</button>
+      <div id="formMsg" class="form-msg" hidden></div>
+      <p class="form-note">We reply within 24 working hours. You can also reach us on WhatsApp.</p>
     </form>
   </div>
 </div></section><footer class="site-footer">
@@ -126,5 +131,64 @@
 <a class="wa-float" href="https://wa.me/8615651270332" title="WhatsApp" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 2.09.55 4.03 1.6 5.79L2 22l4.5-1.76a9.9 9.9 0 0 0 5.54 1.69h.01c5.44 0 9.85-4.4 9.85-9.84 0-2.63-1.02-5.1-2.88-6.96A9.75 9.75 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.38-.53.08-1.03.13-1.77-.16-1.05-.42-2.4-1.05-3.75-2.4-1.35-1.35-1.99-2.7-2.41-3.75-.29-.74-.24-1.24-.16-1.76.08-.53.7-1.69 1.38-1.93.3-.1.6-.1.87.03.4.2 1.36 1.9 1.5 2.33.14.3.02.57-.08.78-.36.86-1 .1-.4.28-1.6.1-1.9-.28-.28-1.5-1.15-1.5-1.15" fill="currentColor"/></svg>
 </a>
+<script>
+(function () {
+  var form = document.getElementById('inquiryForm');
+  if (!form) return;
+  var msg = document.getElementById('formMsg');
+  var btn = document.getElementById('submitBtn');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.success) {
+          msg.className = 'form-msg ok';
+          msg.textContent = 'Thank you! Your inquiry has been sent. We will reply within 24 working hours.';
+          var name = (data.get('name') || '').trim();
+          var company = (data.get('company') || '').trim();
+          var product = (data.get('product') || '').trim();
+          var wa = (data.get('whatsapp') || '').trim();
+          var email = (data.get('email') || '').trim();
+          var message = (data.get('message') || '').trim();
+          var lines = ['Hello, I am interested in your IGU consumables.'];
+          if (name) lines.push('Name: ' + name);
+          if (company) lines.push('Company: ' + company);
+          if (product) lines.push('Product: ' + product);
+          if (wa) lines.push('WhatsApp: ' + wa);
+          if (email) lines.push('Email: ' + email);
+          if (message) lines.push('Message: ' + message);
+          var url = 'https://wa.me/8615651270332?text=' + encodeURIComponent(lines.join('\n'));
+          var link = document.createElement('a');
+          link.className = 'btn btn-outline';
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'Continue on WhatsApp';
+          var actions = document.createElement('div');
+          actions.className = 'pcta-actions';
+          actions.style.marginTop = '14px';
+          actions.appendChild(link);
+          msg.appendChild(actions);
+          form.reset();
+        } else {
+          msg.className = 'form-msg err';
+          msg.textContent = 'Submission failed: ' + (res.message || 'please try again later or contact us on WhatsApp.');
+        }
+      })
+      .catch(function () {
+        msg.className = 'form-msg err';
+        msg.textContent = 'Network error. Please try again later, or contact us on WhatsApp.';
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Send inquiry';
+      });
+  });
+})();
+</script>
 </body>
 </html>
