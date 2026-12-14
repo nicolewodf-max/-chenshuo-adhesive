@@ -112,6 +112,14 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; line-height: 1.25; }
   display: grid; place-items: center;
 }
 .header-cta .wa svg { width: 20px; height: 20px; fill: var(--green); }
+.wa-float {
+  position: fixed; right: 22px; bottom: 22px; z-index: 90;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #28992f; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+}
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+.wa-float:hover { background: #21892a; }
 
 /* ---------- hero slider ---------- */
 .hero { position: relative; background: #dfe6ea; overflow: hidden; }
@@ -165,7 +173,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; line-height: 1.25; }
 
 /* ---------- value cards ---------- */
 .values { padding: 34px 0 10px; background: #fff; }
-.value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .value-card {
   display: flex; gap: 14px; align-items: flex-start;
   background: #fff; border: 1px solid var(--line); border-radius: 16px;
@@ -263,6 +271,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; line-height: 1.25; }
 .news-empty h3 { font-size: 20px; color: var(--blue); margin-bottom: 8px; }
 .news-empty p { color: var(--muted); font-size: 14.5px; max-width: 520px; margin: 0 auto; }
 .news-card { max-width: 880px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.news-card + .news-card { margin-top: 28px; }
 .news-video { aspect-ratio: 16 / 9; background: #111; }
 .news-video video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .news-body { padding: 22px 26px 26px; }
@@ -343,6 +352,19 @@ table.spec th, table.spec td { border: 1px solid var(--line); padding: 10px 14px
 table.spec th { background: var(--green-soft); color: var(--ink); font-weight: 600; }
 .spec-img { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
 .spec-img img { width: 100%; }
+/* ---------- product page trade / FAQ / CTA ---------- */
+.trade-list th { width: 26%; }
+.faq-list { max-width: 880px; margin: 0 auto; }
+.faq-item { padding: 20px 0; border-bottom: 1px dashed var(--line); }
+.faq-item:last-child { border-bottom: 0; }
+.faq-q { font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.faq-a { color: var(--muted); font-size: 15px; }
+.pcta-note { background: var(--bg); border-left: 3px solid var(--green); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0 0; font-size: 15px; }
+.pcta-note a { color: var(--green); font-weight: 600; }
+.pcta-bottom { text-align: center; padding: 34px 0 10px; }
+.pcta-bottom p { font-size: 16px; margin-bottom: 16px; color: var(--text); }
+.pcta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
 .related { background: var(--bg); padding: 70px 0; }
 .related h2 { font-size: 28px; color: var(--blue); margin-bottom: 26px; }
 
